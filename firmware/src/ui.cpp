@@ -14,6 +14,7 @@ static SemaphoreHandle_t lock;
 static UiState wanted;       // chranene zamkem
 static volatile bool ledsFound = false;
 static volatile bool displayFound = false;
+static volatile bool busPulledUp = false;
 
 // --- MCP23017 (IOCON.BANK = 0) ----------------------------------------------
 constexpr uint8_t MCP_IODIRA = 0x00;
@@ -42,7 +43,12 @@ static bool mcpWriteLeds(uint16_t leds) {
     return mcpWrite2(MCP_OLATA, (uint8_t)(out & 0xFF), (uint8_t)(out >> 8));
 }
 
+static bool i2cPresent(uint8_t addr);
+
 static bool mcpInit(uint16_t leds) {
+    // Nejdriv tichy dotaz na adresu: zapis s daty na nepritomny obvod vypise
+    // do ladiciho vystupu chybu, a to by se pri hledani opakovalo kazdou sekundu.
+    if (!i2cPresent(MCP_ADDR)) return false;
     // Nejdriv hodnoty, pak smer: LED pri startu neprobliknou.
     if (!mcpWriteLeds(leds)) return false;
     const uint16_t inputs = (uint16_t)~ledPinMask();  // nepouzite piny (J9) jako vstupy s pull-upem
@@ -53,6 +59,26 @@ static bool mcpInit(uint16_t leds) {
 static bool i2cPresent(uint8_t addr) {
     Wire.beginTransmission(addr);
     return Wire.endTransmission() == 0;
+}
+
+// Ma sbernice vnejsi pull-upy? Piny se na chvili prepnou na vnitrni pull-down
+// (asi 45 kOhm): pull-up 4,7 kOhm na desce (nebo 10 kOhm na modulu displeje) je
+// prevazi a cte se HIGH, bez nich se cte LOW. Samotny DevKit pull-upy nema, a na
+// plovouci sbernici dava dotaz na adresu obcas falesny ACK.
+// Jednou zjistene pull-upy uz se nekontroluji (sbernice pak muze byt v provozu).
+static bool checkBus() {
+    if (busPulledUp) return true;
+    Wire.end();
+    pinMode(PIN_SDA, INPUT_PULLDOWN);
+    pinMode(PIN_SCL, INPUT_PULLDOWN);
+    delayMicroseconds(50);
+    const bool ok = digitalRead(PIN_SDA) == HIGH && digitalRead(PIN_SCL) == HIGH;
+    pinMode(PIN_SDA, INPUT);
+    pinMode(PIN_SCL, INPUT);
+    Wire.begin(PIN_SDA, PIN_SCL, I2C_HZ);
+    Wire.setTimeOut(20);
+    busPulledUp = ok;
+    return ok;
 }
 
 // --- displej ----------------------------------------------------------------
@@ -112,7 +138,7 @@ static void uiTask(void *) {
             // Expander se muze ozvat az pozdeji (zasunuti do patice pri ozivovani).
             if (now - lastProbe >= 1000) {
                 lastProbe = now;
-                if (mcpInit(s.leds)) {
+                if (checkBus() && mcpInit(s.leds)) {
                     ledsFound = true;
                     ledsShown = s.leds;
                     ledsValid = true;
@@ -131,7 +157,7 @@ static void uiTask(void *) {
         if (!displayFound && now - lastDisplayProbe >= 2000) {
             // Displej pripojeny az za behu (ozivovani)
             lastDisplayProbe = now;
-            if (i2cPresent(OLED_ADDR)) {
+            if (checkBus() && i2cPresent(OLED_ADDR)) {
                 displayBegin();
                 memset(&shown, 0xFF, sizeof(shown));
             }
@@ -155,10 +181,10 @@ void uiBegin() {
     memset(&wanted, 0, sizeof(wanted));
     wanted.bar[0] = wanted.bar[1] = 255;
 
-    Wire.begin(PIN_SDA, PIN_SCL, I2C_HZ);
-    Wire.setTimeOut(20);
-    ledsFound = mcpInit(0);
-    if (i2cPresent(OLED_ADDR)) displayBegin();
+    if (checkBus()) {  // zaroven spusti Wire
+        ledsFound = mcpInit(0);
+        if (i2cPresent(OLED_ADDR)) displayBegin();
+    }
     // Jadro 0: hlavni smycka na jadre 1 tak kreslenim neprijde o cas.
     xTaskCreatePinnedToCore(uiTask, "ui", 6144, nullptr, 1, nullptr, 0);
 }
@@ -171,3 +197,4 @@ void uiSet(const UiState &s) {
 
 bool uiLedsFound() { return ledsFound; }
 bool uiDisplayFound() { return displayFound; }
+bool uiBusPulledUp() { return busPulledUp; }

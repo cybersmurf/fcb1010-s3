@@ -24,3 +24,5 @@ void uiSet(const UiState &s);
 // Co se na sbernici naslo (pro ozivovaci rezim a ladici vypis).
 bool uiLedsFound();
 bool uiDisplayFound();
+// Sbernice I2C ma vnejsi pull-upy (deska nebo modul displeje). Bez nich se nic nehleda.
+bool uiBusPulledUp();

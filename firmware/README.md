@@ -4,7 +4,7 @@ Firmware pro Behringer FCB1010 přestavěný na ESP32-S3, pro nosnou desku v0.3:
 
 Verze 0.2. Koncepce je v `../docs/specifikace.md`, piny v `../docs/pinout.md`.
 
-Stav: **sestavení a testy logiky ověřeny** (PlatformIO, arduino-esp32 3.3.12, deska `esp32-s3-devkitc-1`). **Na hardwaru zatím neběželo**; první spuštění je oživování podle postupu níže.
+Stav: **sestavení a testy logiky ověřeny** (PlatformIO, arduino-esp32 3.3.12, deska `esp32-s3-devkitc-1`). **Na samotném DevKitu ověřeno** (29. 11. 2026, krok 1 oživování): firmware nabíhá, výpis bez chyb, Mac vidí USB MIDI `FCB1010-S3`. **Na desce zatím neběželo**, další kroky oživování podle postupu níže.
 
 ## Sestavení a nahrání
 
@@ -50,8 +50,8 @@ Stavová LED na DevKitu: oranžová = start, červená = profil pro USB, ale po�
 
 Postupně, po každém kroku zkontrolovat výpis na sériové lince (`pio device monitor`).
 
-1. **Jen DevKit, bez desky.** Nahrát firmware. Výpis hlásí `expander LED: NENALEZEN, displej: NENALEZEN`, to je v pořádku. V Audio MIDI Setup se objeví `FCB1010-S3`.
-2. **DevKit v desce, osazený MCP23017, nic dalšího připojeného.** Výpis má hlásit `expander LED: ok`. Když ne: napájení 3,3 V, pull-upy 4,7 kΩ na SDA a SCL, orientace obvodu.
+1. **Jen DevKit, bez desky.** Nahrát firmware. Výpis hlásí `expander LED: NENALEZEN, displej: NENALEZEN` a `I2C: chybi pull-upy`, to je v pořádku (DevKit sám pull-upy nemá, firmware pak expander ani displej nehledá). V Audio MIDI Setup se objeví `FCB1010-S3`.
+2. **DevKit v desce, osazený MCP23017, nic dalšího připojeného.** Výpis má hlásit `expander LED: ok`. Když hlásí `I2C: chybi pull-upy`, chybí nebo nejsou připojené pull-upy 4,7 kΩ na SDA a SCL. Když jen `NENALEZEN`: napájení 3,3 V, orientace obvodu, adresové piny.
 3. **Displej na J5.** Pořadí pinů J5 je GND, 3V3, SCL, SDA; moduly mívají jiné, zapojit vodiči podle potisku. Po připojení se do 2 s rozsvítí.
 4. **Oživovací režim** (držet BOOT). Displej ukazuje:
 

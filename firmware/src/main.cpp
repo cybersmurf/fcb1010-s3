@@ -633,8 +633,9 @@ void setup() {
     pinMode(PIN_LED_DATA, OUTPUT);
     digitalWrite(PIN_LED_DATA, LOW);
     analogReadResolution(12);
-    for (uint8_t i = 0; i < NUM_PEDALS; i++) analogSetPinAttenuation(PEDAL_PINS[i], ADC_11db);
-    for (uint8_t i = 0; i < 2; i++) analogSetPinAttenuation(AUX_PINS[i], ADC_11db);
+    // Vychozi utlum pro vsechny kanaly. analogSetPinAttenuation() v jadru 3.x funguje
+    // az po prvnim analogRead() daneho pinu, predtim jen vypise chybu.
+    analogSetAttenuation(ADC_11db);
 
     statusLed(40, 20, 0);  // oranzova = startuje
 
@@ -653,6 +654,7 @@ void setup() {
     Serial.printf("FCB1010-S3 firmware 0.2, profil %s\n", PROFILE_NAME[profile]);
     Serial.printf("  expander LED: %s, displej: %s\n", uiLedsFound() ? "ok" : "NENALEZEN",
                   uiDisplayFound() ? "ok" : "NENALEZEN");
+    if (!uiBusPulledUp()) Serial.println("  I2C: chybi pull-upy na SDA/SCL (DevKit mimo desku?), nic se nehleda");
 
     if (readSwitchRaw(SW_UP) && readSwitchRaw(SW_DOWN)) calibratePedals();
 

@@ -22,7 +22,7 @@ Přestavba nožního MIDI ovladače Behringer FCB1010 na ESP32-S3: původní hla
 | Měření vlastního kusu | hotové (rev. G z roku 2009), nálezy v `docs/nalezy-z-fotek.md` |
 | Schéma a deska (KiCad) | nosná deska v0.3, vyrobená u JLCPCB, na cestě |
 | Součástky | nakoupené, seznam v `docs/nakup.md` |
-| Firmware | verze 0.2: USB MIDI, 5pinové MIDI, profily Logic CC, MCU a GX-700, displej, oživovací režim. Sestaví se a testy logiky procházejí, **na hardwaru zatím neběžel** |
+| Firmware | verze 0.2: USB MIDI, 5pinové MIDI, profily Logic CC, MCU a GX-700, displej, oživovací režim. Sestaví se a testy logiky procházejí. Na samotném DevKitu běží (krok 1 oživování, 29. 11. 2026): start, USB MIDI. **Na desce zatím neběžel** |
 | Automatické kontroly | u každého pull requestu se pustí testy logiky a sestaví firmware |
 | Další krok | osazení desky a oživování podle `firmware/README.md` |
 
