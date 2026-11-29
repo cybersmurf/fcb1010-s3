@@ -2,3 +2,5 @@
 .vscode/
 *.bak
 .DS_Store
+# mistni podklady, ktere do verejneho repozitare nepatri
+/interni/
