@@ -11,7 +11,10 @@
             "platformio.platformio-ide",
             "ms-vscode.cpptools",
             "yzhang.markdown-all-in-one"
-        ]
+        ],
+        // CMake Tools (prijde s balikem C/C++) se chyti CMakeLists.txt knihoven
+        // v .pio/libdeps a chce instalovat cmake. Projekt ho nepotrebuje.
+        "unwantedRecommendations": ["ms-vscode.cmake-tools"]
     },
     "settings": {
         "files.exclude": {
@@ -27,6 +30,9 @@
         "files.trimTrailingWhitespace": true,
         "files.insertFinalNewline": true,
         "[markdown]": { "files.trimTrailingWhitespace": false },
-        "C_Cpp.default.cppStandard": "gnu++17"
+        "C_Cpp.default.cppStandard": "gnu++17",
+        // viz unwantedRecommendations: stavi PlatformIO, ne CMake
+        "cmake.configureOnOpen": false,
+        "cmake.ignoreCMakeListsMissing": true
     }
 }

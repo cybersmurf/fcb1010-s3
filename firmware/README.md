@@ -4,7 +4,7 @@ Firmware pro Behringer FCB1010 přestavěný na ESP32-S3, pro nosnou desku v0.3:
 
 Verze 0.2. Koncepce je v `../docs/specifikace.md`, piny v `../docs/pinout.md`.
 
-Stav: **sestavení a testy logiky ověřeny** (PlatformIO, arduino-esp32 3.3.12, deska `esp32-s3-devkitc-1`). **Na hardwaru zatím neběželo**; první spuštění je oživování podle postupu níže.
+Stav: **sestavení a testy logiky ověřeny** (PlatformIO, arduino-esp32 3.3.12, deska `esp32-s3-devkitc-1`). **Na samotném DevKitu ověřeno** (29. 11. 2026, krok 1 oživování): firmware nabíhá, výpis bez chyb, Mac vidí USB MIDI `FCB1010-S3`. **Na desce zatím neběželo**, další kroky oživování podle postupu níže.
 
 ## Sestavení a nahrání
 
