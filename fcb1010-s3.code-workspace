@@ -1,0 +1,32 @@
+{
+    // Otevrit ve VS Code: File -> Open Workspace from File...
+    // Dve slozky: cely repozitar a zvlast firmware, aby rozsireni PlatformIO
+    // naslo platformio.ini v koreni slozky.
+    "folders": [
+        { "name": "FCB1010-S3", "path": "." },
+        { "name": "firmware (PlatformIO)", "path": "firmware" }
+    ],
+    "extensions": {
+        "recommendations": [
+            "platformio.platformio-ide",
+            "ms-vscode.cpptools",
+            "yzhang.markdown-all-in-one"
+        ]
+    },
+    "settings": {
+        "files.exclude": {
+            "**/.pio": true,
+            "**/.DS_Store": true
+        },
+        "files.associations": {
+            "*.kicad_sch": "lisp",
+            "*.kicad_pcb": "lisp",
+            "*.kicad_mod": "lisp"
+        },
+        "editor.rulers": [120],
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": true,
+        "[markdown]": { "files.trimTrailingWhitespace": false },
+        "C_Cpp.default.cppStandard": "gnu++17"
+    }
+}

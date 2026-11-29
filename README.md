@@ -14,16 +14,21 @@ Přestavba nožního MIDI ovladače Behringer FCB1010 na ESP32-S3: původní hla
 - Profily jako sestavy: jeden pedál může poslat více zpráv více přístrojům.
 - Možnosti dalšího rozvoje: NUX MG-30 (jack TRS, USB host), Mackie Control s LED zpětnou vazbou, další profily.
 
-## Stav (16. 11. 2026)
+## Stav (29. 11. 2026)
 
 | Část | Stav |
 |---|---|
 | Koncepce a specifikace | hotová, verze 2 |
-| Pinout a bloky nosné desky | verze 0.2, konektory předních desek neověřené |
-| Firmware | verze 0.1: USB MIDI, 12 spínačů, 2 pedály, WS2812B. Sestaví se, **na hardwaru zatím neběžel** |
+| Měření vlastního kusu | hotové (rev. G z roku 2009), nálezy v `docs/nalezy-z-fotek.md` |
+| Schéma a deska (KiCad) | nosná deska v0.3, vyrobená u JLCPCB, na cestě |
+| Součástky | nakoupené, seznam v `docs/nakup.md` |
+| Firmware | verze 0.2: USB MIDI, 5pinové MIDI, profily Logic CC, MCU a GX-700, displej, oživovací režim. Sestaví se a testy logiky procházejí, **na hardwaru zatím neběžel** |
 | Automatické kontroly | u každého pull requestu se pustí testy logiky a sestaví firmware |
-| Měření vlastního kusu | čeká na otevření přístroje |
-| Schéma a deska (KiCad) | nezačato |
+| Další krok | osazení desky a oživování podle `firmware/README.md` |
+
+## Práce ve VS Code
+
+Otevřít soubor `fcb1010-s3.code-workspace` (File → Open Workspace from File…). VS Code nabídne doporučená rozšíření; PlatformIO pak ve složce `firmware` umí sestavit, nahrát a pustit testy.
 
 ## Obsah
 
@@ -36,6 +41,7 @@ Přestavba nožního MIDI ovladače Behringer FCB1010 na ESP32-S3: původní hla
 | [`docs/nalezy-z-fotek.md`](docs/nalezy-z-fotek.md) | co je vidět na fotkách otevřeného přístroje (18. 11. 2026) |
 | [`hardware/`](hardware/) | rozvržení nosné desky, schéma v PDF a [`hardware/kicad/`](hardware/kicad/) se schématem pro KiCad |
 | [`docs/nakup.md`](docs/nakup.md) | nákupní seznam |
+| [`firmware/`](firmware/) | firmware pro PlatformIO, postup oživování v [`firmware/README.md`](firmware/README.md) |
 | [`docs/navrh.md`](docs/navrh.md) | první verze návrhu, co víme o vnitřku FCB, checklist měření |
 | [`docs/pruzkum-vnitrni-zapojeni.md`](docs/pruzkum-vnitrni-zapojeni.md) | průzkum vnitřního zapojení FCB1010 s citacemi a mírou jistoty |
 | [`docs/zdroje.md`](docs/zdroje.md) | všechny použité zdroje s výtahy |

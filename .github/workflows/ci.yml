@@ -45,9 +45,9 @@ jobs:
           key: pio-esp32s3-${{ hashFiles('firmware/platformio.ini') }}
       - name: Instalace PlatformIO
         run: pip install platformio
-      - name: pio run -e fcb1010
+      - name: pio run (oba displeje)
         working-directory: firmware
-        run: pio run -e fcb1010
+        run: pio run -e fcb1010 -e fcb1010-sh1106
       - name: Uložení firmwaru
         uses: actions/upload-artifact@v4
         with:
@@ -55,4 +55,6 @@ jobs:
           path: |
             firmware/.pio/build/fcb1010/firmware.bin
             firmware/.pio/build/fcb1010/firmware.factory.bin
+            firmware/.pio/build/fcb1010-sh1106/firmware.bin
+            firmware/.pio/build/fcb1010-sh1106/firmware.factory.bin
           if-no-files-found: error
